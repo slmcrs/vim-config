@@ -108,9 +108,8 @@ do
 
   -- Make line numbers default
   vim.o.number = true
-  -- You can also add relative line numbers, to help with jumping.
-  --  Experiment for yourself to see if you like it!
-  -- vim.o.relativenumber = true
+  -- Also show relative line numbers, to help with jumping.
+  vim.o.relativenumber = true
 
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
@@ -735,7 +734,8 @@ do
   local servers = {
     -- clangd = {},
     -- gopls = {},
-    pyright = {},
+    ty = {}, -- Python type checking
+    ruff = {}, -- Python linting
     tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
@@ -842,7 +842,7 @@ do
     formatters_by_ft = {
       -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
-      -- python = { "isort", "black" },
+      python = { 'ruff_organize_imports', 'ruff_fix', 'ruff_format' },
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
